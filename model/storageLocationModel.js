@@ -10,5 +10,5 @@ const referenceSchema = new mongoose.Schema(
   },
   { versionKey: false }
 );
-
+referenceSchema.index({ Plant: 1, Storage_Location: 1 }, { unique: true });
 module.exports = mongoose.model("StorageLocation", referenceSchema, "storage_locations");

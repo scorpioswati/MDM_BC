@@ -39,6 +39,8 @@ app.use("/api", require("./routes/materialTypeRoute"));
 app.use("/api", require("./routes/baseUnitRoute"))
 app.use("/api", require("./routes/divisionRoute"))
 app.use("/api", require("./routes/materialGrpRoute"))
+app.use("/api", require("./routes/storageLocRoute"))
+app.use("/api", require("./routes/divisionRoute"))
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "MDM API running" });
 });

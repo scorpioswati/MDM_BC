@@ -3,8 +3,17 @@ const asyncHandler = require("express-async-handler");
 const logger = require("../config/logger");
 const MaterialGroup = require("../model/materialGroupModel")
 
+const { syncMaterialGrpFromSAP } = require("../services/materialGrpSyncServices");
 
+const syncMaterialGroup = asyncHandler(async (req, res) => {
+  const result = await syncMaterialGrpFromSAP();
 
+  res.status(200).json({
+    success: true,
+    message: "Material Group synchronized successfully",
+    count: result.count
+  });
+});
 //@desc   Get all plants (for the Plant dropdown)
 //@route  GET /api/getPlants            -> all plants
 
@@ -21,4 +30,4 @@ const getMaterialGrp = asyncHandler(async (req, res) => {
 
 
 
-module.exports = { getMaterialGrp};
+module.exports = { getMaterialGrp, syncMaterialGroup};

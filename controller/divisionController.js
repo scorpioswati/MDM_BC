@@ -2,9 +2,17 @@ const asyncHandler = require("express-async-handler");
 //const Plant = require("../model/plantModel");
 const logger = require("../config/logger");
 const Division = require("../model/divisionModel")
+const { syncDivisionFromSAP } = require("../services/divisionSyncServices");
 
+const syncDivision = asyncHandler(async (req, res) => {
+  const result = await syncDivisionFromSAP();
 
-
+  res.status(200).json({
+    success: true,
+    message: "Division synchronized successfully",
+    count: result.count
+  });
+});
 //@desc   Get all plants (for the Plant dropdown)
 //@route  GET /api/getPlants            -> all plants
 
@@ -21,4 +29,4 @@ const getDivision = asyncHandler(async (req, res) => {
 
 
 
-module.exports = { getDivision};
+module.exports = { getDivision, syncDivision};
